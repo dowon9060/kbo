@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>야구에 대해 알아보자 | KBO 프로야구</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="#intro" class="nav-logo">⚾ KBO 야구</a>
+      <div class="nav-links">
+        <a href="#teams">구단 소개</a>
+        <a href="#guide-rules">야구 규칙</a>
+        <a href="#guide-players">유명 선수</a>
+        <a href="#quiz-teams">퀴즈</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="intro" class="hero">
+      <div class="hero-content">
+        <p class="hero-label">KBO 프로야구</p>
+        <h1>야구에 대해<br>알아보자</h1>
+        <p class="hero-desc">10개 구단, 야구 규칙, 유명 선수를 배우고 랜덤 퀴즈 50문제로 실력을 확인해 보세요!</p>
+        <div class="hero-actions">
+          <a href="#teams" class="btn btn-primary">구단 알아보기</a>
+          <a href="#quiz" class="btn btn-outline">퀴즈 풀기</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="diamond"></div>
+      </div>
+    </section>
+
+    <section id="teams" class="teams">
+      <div class="section-header">
+        <h2>KBO 프로야구 구단 역사</h2>
+        <p>1982년 KBO 리그 출범 이후, 각 구단의 역사·마스코트·주요 선수를 살펴봅니다.</p>
+      </div>
+      <div class="team-grid" id="team-grid"></div>
+    </section>
+
+    <section id="quiz" class="quiz">
+      <div class="section-header">
+        <h2>야구에 대해 알아보았나요?</h2>
+        <p>설명을 읽고 퀴즈를 풀어봅시다. 문제와 선택지 순서는 매번 랜덤으로 나옵니다.</p>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>야구에 대해 알아보았나요? — KBO 프로야구 학습 사이트</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

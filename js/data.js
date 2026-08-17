@@ -1,0 +1,587 @@
+const TEAMS = [
+  {
+    id: "kia",
+    name: "기아 타이거즈",
+    founded: "1982년",
+    former: "해태 타이거즈 → 기아 타이거즈",
+    titles: 12,
+    city: "광주",
+    color: "#EA0029",
+    note: "KBO 최다 우승 (12회)",
+    mascot: { name: "호걸이 & 호연이", image: "images/mascots/photos/kia.jpg" },
+    players: [
+      { name: "최형우", role: "1루수", image: "images/players/photos/kia-최형우.jpg" },
+      { name: "양현종", role: "투수", image: "images/players/photos/kia-양현종.jpg" },
+      { name: "김도영", role: "2루수", image: "images/players/photos/kia-김도영.png" },
+    ],
+  },
+  {
+    id: "samsung",
+    name: "삼성 라이온즈",
+    founded: "1982년",
+    former: "1982년 창단, 삼성 라이온즈",
+    titles: 9,
+    city: "대구",
+    color: "#074CA1",
+    note: "1982년 창단 이후 삼성 라이온즈로 활동",
+    mascot: { name: "블레오", image: "images/mascots/photos/samsung.jpg" },
+    players: [
+      { name: "이승엽", role: "1루수", image: "images/players/photos/samsung-이승엽.jpg" },
+      { name: "양준혁", role: "외야수", image: "images/players/photos/samsung-양준혁.jpg" },
+      { name: "오승환", role: "마무리 투수", image: "images/players/photos/samsung-오승환.png" },
+    ],
+  },
+  {
+    id: "doosan",
+    name: "두산 베어스",
+    founded: "1999년",
+    former: "OB 베어스 → 두산 베어스",
+    titles: 6,
+    city: "서울",
+    color: "#131230",
+    note: "OB 베어스에서 두산 베어스로",
+    mascot: { name: "반디 & 베어스", image: "images/mascots/photos/doosan.jpg" },
+    players: [
+      { name: "박찬호", role: "내야수", image: "images/players/photos/doosan-박찬호.png" },
+      { name: "양의지", role: "포수", image: "images/players/photos/doosan-양의지.jpg" },
+      { name: "김재환", role: "외야수", image: "images/players/photos/doosan-김재환.png" },
+    ],
+  },
+  {
+    id: "lg",
+    name: "LG 트윈스",
+    founded: "1990년",
+    former: "MBC 청룡 → LG 트윈스",
+    titles: 4,
+    city: "서울",
+    color: "#C30452",
+    note: "MBC 청룡에서 LG 트윈스로",
+    mascot: { name: "럭키", image: "images/mascots/photos/lg.jpg" },
+    players: [
+      { name: "임찬규", role: "투수", image: "images/players/photos/lg-임찬규.png" },
+      { name: "오지환", role: "내야수", image: "images/players/photos/lg-오지환.png" },
+      { name: "문보경", role: "내야수", image: "images/players/photos/lg-문보경.png" },
+    ],
+  },
+  {
+    id: "lotte",
+    name: "롯데 자이언츠",
+    founded: "1982년",
+    former: "1982년 롯데 자이언츠 창단",
+    titles: 2,
+    city: "부산",
+    color: "#041E42",
+    note: "1982년 창단",
+    mascot: { name: "누피 & 기로", image: "images/mascots/photos/lotte.jpg" },
+    players: [
+      { name: "손아섭", role: "외야수", image: "images/players/photos/lotte-손아섭.png" },
+      { name: "이대호", role: "1루수", image: "images/players/photos/lotte-이대호.jpg" },
+      { name: "나균안", role: "투수", image: "images/players/photos/lotte-나균안.jpg" },
+    ],
+  },
+  {
+    id: "hanwha",
+    name: "한화 이글스",
+    founded: "1986년",
+    former: "빙그레 이글스 → 한화 이글스",
+    titles: 1,
+    city: "대전",
+    color: "#FF6600",
+    note: "빙그레 이글스에서 한화 이글스로",
+    mascot: { name: "이글이", image: "images/mascots/photos/hanwha.jpg" },
+    players: [
+      { name: "류현진", role: "투수", image: "images/players/photos/hanwha-류현진.jpg" },
+      { name: "송진우", role: "투수", image: "images/players/photos/hanwha-송진우.png" },
+      { name: "문동주", role: "투수", image: "images/players/photos/hanwha-문동주.jpg" },
+    ],
+  },
+  {
+    id: "ssg",
+    name: "SSG 랜더스",
+    founded: "2000년",
+    former: "SK 와이번스 → SSG 랜더스",
+    titles: 5,
+    city: "인천",
+    color: "#CE0E2D",
+    note: "SK 와이번스에서 SSG 랜더스로",
+    mascot: { name: "랜디 & 랜터", image: "images/mascots/photos/ssg.jpg" },
+    players: [
+      { name: "김광현", role: "투수", image: "images/players/photos/ssg-김광현.jpg" },
+      { name: "최정", role: "3루수", image: "images/players/photos/ssg-최정.jpg" },
+      { name: "한유섬", role: "외야수", image: "images/players/photos/ssg-한유섬.png" },
+    ],
+  },
+  {
+    id: "kiwoom",
+    name: "키움 히어로즈",
+    founded: "2008년",
+    former: "넥센 히어로즈 → 키움 히어로즈",
+    titles: 0,
+    city: "서울",
+    color: "#570514",
+    note: "아직 우승 기록 없음",
+    mascot: { name: "턱돌이", image: "images/mascots/photos/kiwoom.jpg" },
+    players: [
+      { name: "이정후", role: "외야수", image: "images/players/photos/kiwoom-이정후.jpg" },
+      { name: "박병호", role: "1루수", image: "images/players/photos/kiwoom-박병호.jpg" },
+      { name: "김하성", role: "유격수", image: "images/players/photos/kiwoom-김하성.jpg" },
+    ],
+  },
+  {
+    id: "nc",
+    name: "NC 다이노스",
+    founded: "2011년",
+    former: "2011년 NC 다이노스 창단",
+    titles: 1,
+    city: "창원",
+    color: "#315288",
+    note: "2011년 창단",
+    mascot: { name: "단디 & 쎄리", image: "images/mascots/photos/nc.jpg" },
+    players: [
+      { name: "나성범", role: "외야수", image: "images/players/photos/nc-나성범.png" },
+      { name: "박석민", role: "3루수", image: "images/players/photos/nc-박석민.jpg" },
+      { name: "구창모", role: "투수", image: "images/players/photos/nc-구창모.jpg" },
+    ],
+  },
+  {
+    id: "kt",
+    name: "KT 위즈",
+    founded: "2013년",
+    former: "2013년 KT 위즈 창단",
+    titles: 1,
+    city: "수원",
+    color: "#000000",
+    note: "2013년 창단",
+    mascot: { name: "빅 (Vic)", image: "images/mascots/photos/kt.jpg" },
+    players: [
+      { name: "강백호", role: "1루수", image: "images/players/photos/kt-강백호.jpg" },
+      { name: "고영표", role: "투수", image: "images/players/photos/kt-고영표.jpg" },
+      { name: "주권", role: "유격수", image: "images/players/photos/kt-주권.png" },
+    ],
+  },
+];
+
+const QUIZ_TEAMS = [
+  {
+    question: "기아 타이거즈의 우승 횟수는?",
+    options: ["8번", "10번", "12번", "14번"],
+    answer: 2,
+  },
+  {
+    question: "NC 다이노스의 창단 년도는?",
+    options: ["2008년", "2009년", "2011년", "2013년"],
+    answer: 2,
+  },
+  {
+    question: "삼성 라이온즈의 창단 년도는?",
+    options: ["1980년", "1982년", "1986년", "1990년"],
+    answer: 1,
+  },
+  {
+    question: "기아 타이거즈의 연고지는?",
+    options: ["대구", "광주", "부산", "대전"],
+    answer: 1,
+  },
+  {
+    question: "삼성 라이온즈의 우승 횟수는?",
+    options: ["6번", "7번", "9번", "12번"],
+    answer: 2,
+  },
+  {
+    question: "두산 베어스의 우승 횟수는?",
+    options: ["4번", "5번", "6번", "9번"],
+    answer: 2,
+  },
+  {
+    question: "LG 트윈스의 연고지는?",
+    options: ["인천", "수원", "서울", "창원"],
+    answer: 2,
+  },
+  {
+    question: "롯데 자이언츠의 우승 횟수는?",
+    options: ["0번", "1번", "2번", "4번"],
+    answer: 2,
+  },
+  {
+    question: "한화 이글스의 연고지는?",
+    options: ["대전", "대구", "광주", "수원"],
+    answer: 0,
+  },
+  {
+    question: "SSG 랜더스의 이전 구단명은?",
+    options: ["넥센 히어로즈", "SK 와이번스", "OB 베어스", "MBC 청룡"],
+    answer: 1,
+  },
+  {
+    question: "키움 히어로즈의 우승 횟수는?",
+    options: ["0번", "1번", "2번", "5번"],
+    answer: 0,
+  },
+  {
+    question: "KT 위즈의 창단 년도는?",
+    options: ["2008년", "2011년", "2013년", "2015년"],
+    answer: 2,
+  },
+  {
+    question: "KBO에서 가장 많이 우승한 구단은?",
+    options: ["삼성 라이온즈", "두산 베어스", "기아 타이거즈", "SSG 랜더스"],
+    answer: 2,
+  },
+  {
+    question: "두산 베어스의 연고지는?",
+    options: ["부산", "서울", "인천", "창원"],
+    answer: 1,
+  },
+  {
+    question: "롯데 자이언츠의 연고지는?",
+    options: ["부산", "대구", "광주", "수원"],
+    answer: 0,
+  },
+  {
+    question: "SSG 랜더스의 우승 횟수는?",
+    options: ["2번", "3번", "5번", "9번"],
+    answer: 2,
+  },
+  {
+    question: "LG 트윈스 창단 전 구단명은?",
+    options: ["빙그레 이글스", "MBC 청룡", "해태 타이거즈", "OB 베어스"],
+    answer: 1,
+  },
+  {
+    question: "한화 이글스 창단 전 구단명은?",
+    options: ["빙그레 이글스", "넥센 히어로즈", "SK 와이번스", "KT 위즈"],
+    answer: 0,
+  },
+  {
+    question: "키움 히어로즈 창단 전 구단명은?",
+    options: ["NC 다이노스", "넥센 히어로즈", "MBC 청룡", "해태 타이거즈"],
+    answer: 1,
+  },
+  {
+    question: "NC 다이노스의 연고지는?",
+    options: ["수원", "창원", "인천", "대전"],
+    answer: 1,
+  },
+];
+
+const QUIZ_RULES = [
+  {
+    question: "한 이닝에서 수비 팀이 몇 아웃을 잡으면 공격이 바뀌나요?",
+    options: ["2아웃", "3아웃", "4아웃", "5아웃"],
+    answer: 1,
+  },
+  {
+    question: "타자가 스트라이크 3개를 당하면 어떻게 되나요?",
+    options: ["볼넷", "스트라이크 아웃", "파울", "안타"],
+    answer: 1,
+  },
+  {
+    question: "타자에게 볼 4개가 주어지면?",
+    options: ["스트라이크 아웃", "볼넷(四球)", "사구", "파울"],
+    answer: 1,
+  },
+  {
+    question: "KBO 정규시즌 경기는 보통 몇 이닝으로 진행되나요?",
+    options: ["7이닝", "8이닝", "9이닝", "12이닝"],
+    answer: 2,
+  },
+  {
+    question: "홈런을 치면 타자는?",
+    options: ["1루에서 멈춘다", "2루에서 멈춘다", "홈까지 돌아와 득점한다", "아웃된다"],
+    answer: 2,
+  },
+  {
+    question: "타구가 파울 지역에 떨어지면?",
+    options: ["홈런", "파울", "볼", "4구"],
+    answer: 1,
+  },
+  {
+    question: "투구에 맞아 1루로 출루하는 것을 무엇이라 하나요?",
+    options: ["볼넷", "사구", "도루", "번트"],
+    answer: 1,
+  },
+  {
+    question: "주자가 투수의 공을 보고 다음 베이스로 달려가는 것은?",
+    options: ["태그업", "도루", "견제", "번트"],
+    answer: 1,
+  },
+  {
+    question: "투수와 포수를 합쳐 부르는 말은?",
+    options: ["배터리", "더블플레이", "인필드", "클러치"],
+    answer: 0,
+  },
+  {
+    question: "외야 수비수(좌·중·우)는 총 몇 명인가요?",
+    options: ["2명", "3명", "4명", "5명"],
+    answer: 1,
+  },
+];
+
+const QUIZ_PLAYERS = [
+  {
+    question: "KBO 역대 통산 홈런 1위 선수는?",
+    options: ["양준혁", "이승엽", "박병호", "이대호"],
+    answer: 1,
+  },
+  {
+    question: "KBO 최초 300승을 달성한 투수는?",
+    options: ["최동원", "송진우", "류현진", "김광현"],
+    answer: 1,
+  },
+  {
+    question: "'국민 타자'로 불리는 선수는?",
+    options: ["양준혁", "이승엽", "박찬호", "최형우"],
+    answer: 1,
+  },
+  {
+    question: "'타격의 신' 양준혁이 주로 활약한 구단은?",
+    options: ["두산 베어스", "삼성 라이온즈", "기아 타이거즈", "LG 트윈스"],
+    answer: 1,
+  },
+  {
+    question: "류현진이 KBO에서 활약한 구단은?",
+    options: ["두산 베어스", "한화 이글스", "NC 다이노스", "KT 위즈"],
+    answer: 1,
+  },
+  {
+    question: "'불펜의 전설' 최동원이 활약한 구단은?",
+    options: ["롯데 자이언츠", "삼성 라이온즈", "두산 베어스", "LG 트윈스"],
+    answer: 1,
+  },
+  {
+    question: "포수 양의지가 KBO에서 주로 활약한 구단은?",
+    options: ["LG 트윈스", "두산 베어스", "기아 타이거즈", "한화 이글스"],
+    answer: 1,
+  },
+  {
+    question: "'거포' 이대호가 KBO에서 주로 활약한 구단은?",
+    options: ["롯데 자이언츠", "삼성 라이온즈", "NC 다이노스", "SSG 랜더스"],
+    answer: 0,
+  },
+  {
+    question: "박병호가 홈런왕으로 유명했을 때 소속 구단은?",
+    options: ["넥센 히어로즈", "삼성 라이온즈", "LG 트윈스", "기아 타이거즈"],
+    answer: 0,
+  },
+  {
+    question: "김광현이 KBO에서 활약한 구단은?",
+    options: ["SSG 랜더스(SK)", "삼성 라이온즈", "두산 베어스", "KT 위즈"],
+    answer: 0,
+  },
+  {
+    question: "김하성이 KBO에서 뛴 구단은?",
+    options: ["키움 히어로즈", "두산 베어스", "LG 트윈스", "NC 다이노스"],
+    answer: 0,
+  },
+  {
+    question: "오승환의 주 포지션은?",
+    options: ["선발 투수", "마무리 투수", "포수", "1루수"],
+    answer: 1,
+  },
+  {
+    question: "오승환이 MLB 진출 전 KBO에서 활약한 구단은?",
+    options: ["삼성 라이온즈", "두산 베어스", "한화 이글스", "롯데 자이언츠"],
+    answer: 0,
+  },
+  {
+    question: "KBO 통산 안타 기록을 보유한 내야수 박찬호의 소속 구단은?",
+    options: ["두산 베어스", "삼성 라이온즈", "LG 트윈스", "기아 타이거즈"],
+    answer: 0,
+  },
+  {
+    question: "MLB에서 'Korean Express'로 불린 투수 박찬호가 주로 활약한 구단은?",
+    options: ["LA 다저스", "뉴욕 양키스", "보스턴 레드삭스", "시카고 컵스"],
+    answer: 0,
+  },
+  {
+    question: "최형우가 주로 활약한 구단은?",
+    options: ["기아 타이거즈", "삼성 라이온즈", "NC 다이노스", "KT 위즈"],
+    answer: 0,
+  },
+  {
+    question: "김강민이 KBO에서 주로 활약한 구단은?",
+    options: ["삼성 라이온즈", "두산 베어스", "LG 트윈스", "NC 다이노스"],
+    answer: 0,
+  },
+  {
+    question: "강정호가 KBO에서 주로 활약한 구단은?",
+    options: ["넥센 히어로즈", "SK 와이번스", "LG 트윈스", "롯데 자이언츠"],
+    answer: 0,
+  },
+  {
+    question: "추신수가 MLB 진출 전 KBO에서 뛴 구단은?",
+    options: ["삼성 라이온즈", "두산 베어스", "기아 타이거즈", "한화 이글스"],
+    answer: 0,
+  },
+  {
+    question: "손아섭이 주로 활약한 구단은?",
+    options: ["롯데 자이언츠", "삼성 라이온즈", "NC 다이노스", "한화 이글스"],
+    answer: 0,
+  },
+];
+
+const RULES_GUIDE = [
+  {
+    title: "경기 기본 구조",
+    icon: "🏟️",
+    body: "야구는 9명씩 두 팀이 번갈아 공격과 수비를 합니다. 정규 경기는 9이닝으로 진행되며, 한 이닝은 수비 팀이 3아웃을 기록하면 끝납니다.",
+  },
+  {
+    title: "스트라이크 & 볼",
+    icon: "🎯",
+    body: "투수가 던진 공이 스트라이크 존에 들어오면 스트라이크, 벗어나면 볼입니다. 스트라이크 3개 → 스트라이크 아웃, 볼 4개 → 볼넷(1루 출루)입니다.",
+  },
+  {
+    title: "안타와 홈런",
+    icon: "💥",
+    body: "타자가 공을 쳐서 수비를 피해 1루에 안전하게 도착하면 안타입니다. 공이 펜스 밖으로 나가면 홈런이며, 타자는 홈까지 돌아와 1점을 득점합니다.",
+  },
+  {
+    title: "파울",
+    icon: "📐",
+    body: "타구가 1·3루 연장선 바깥(파울 영역)에 떨어지면 파울 판정입니다. 파울 타구는 대부분 아웃이 되지 않지만, 스트라이크 2개 미만일 때는 스트라이크로 잡힐 수 있습니다.",
+  },
+  {
+    title: "사구 & 도루",
+    icon: "🏃",
+    body: "투구에 몸이 맞으면 사구(HBP)로 1루에 출루합니다. 주자가 투수가 공을 던지는 순간 다음 베이스로 달리면 도루입니다. 성공하면 진루, 실패하면 아웃입니다.",
+  },
+  {
+    title: "포지션 & 배터리",
+    icon: "🧤",
+    body: "수비는 투수·포수·내야수 4명·외야수 3명으로 구성됩니다. 투수와 포수를 합쳐 '배터리'라고 부릅니다. 외야수는 좌익수, 중견수, 우익수 3명입니다.",
+  },
+];
+
+const PLAYERS_GUIDE = [
+  {
+    name: "이승엽",
+    team: "삼성 라이온즈",
+    role: "타자 · '국민 타자'",
+    desc: "KBO 역대 통산 홈런 1위. 삼성에서 활약하며 '국민 타자'로 불렸습니다.",
+  },
+  {
+    name: "양준혁",
+    team: "삼성 라이온즈",
+    role: "타자 · '타격의 신'",
+    desc: "삼성의 대표 타자로, 뛰어난 타격 실력으로 '타격의 신' 별명을 얻었습니다.",
+  },
+  {
+    name: "송진우",
+    team: "한화 이글스",
+    role: "투수",
+    desc: "KBO 최초 300승을 달성한 레전드 투수입니다.",
+  },
+  {
+    name: "최동원",
+    team: "삼성 라이온즈",
+    role: "투수 · '불펜의 전설'",
+    desc: "삼성에서 마무리 투수로 활약하며 '불펜의 전설'로 불렸습니다.",
+  },
+  {
+    name: "류현진",
+    team: "한화 이글스 → MLB",
+    role: "투수",
+    desc: "KBO 한화에서 활약 후 MLB(다저스 등)에서도 성공한 투수입니다.",
+  },
+  {
+    name: "김광현",
+    team: "SSG 랜더스(SK)",
+    role: "투수",
+    desc: "SK/SSG의 대표 좌완 에이스로, KBO와 MLB 모두에서 활약했습니다.",
+  },
+  {
+    name: "오승환",
+    team: "삼성 라이온즈 → MLB",
+    role: "마무리 투수",
+    desc: "삼성에서 마무리 투수로 많은 세이브를 기록한 뒤 MLB에도 진출했습니다.",
+  },
+  {
+    name: "양의지",
+    team: "두산 베어스",
+    role: "포수",
+    desc: "두산의 대표 포수로, 타격과 수비 모두 뛰어난 선수입니다.",
+  },
+  {
+    name: "박병호",
+    team: "넥센(키움) 히어로즈",
+    role: "1루수 · 거포",
+    desc: "넥센 시절 홈런왕으로 유명한 거포 타자입니다.",
+  },
+  {
+    name: "이대호",
+    team: "롯데 자이언츠",
+    role: "1루수 · 거포",
+    desc: "롯데에서 활약한 대형 타자로, 파워히팅으로 유명합니다.",
+  },
+  {
+    name: "최형우",
+    team: "기아 타이거즈",
+    role: "타자",
+    desc: "기아의 대표 4번 타자로, 꾸준한 타격으로 팀을 이끌었습니다.",
+  },
+  {
+    name: "강정호",
+    team: "넥센 히어로즈",
+    role: "내야수 · 거포",
+    desc: "넥센에서 홈런과 타격으로 두각을 나타낸 내야수입니다.",
+  },
+  {
+    name: "김하성",
+    team: "키움 히어로즈 → MLB",
+    role: "내야수",
+    desc: "키움에서 두드러진 수비와 타격으로 MLB 진출에 성공했습니다.",
+  },
+  {
+    name: "박찬호 (내야수)",
+    team: "두산 베어스",
+    role: "내야수",
+    desc: "KBO 통산 안타 기록 보유자. 두산에서 장기간 활약한 내야수입니다.",
+  },
+  {
+    name: "박찬호 (투수)",
+    team: "MLB LA 다저스",
+    role: "투수 · 'Korean Express'",
+    desc: "MLB에서 'Korean Express'로 불린 한국인 투수. LA 다저스에서 주로 활약했습니다.",
+  },
+  {
+    name: "추신수",
+    team: "삼성 라이온즈 → MLB",
+    role: "외야수",
+    desc: "삼성에서 프로 데뷔 후 MLB에서도 성공한 외야수입니다.",
+  },
+  {
+    name: "손아섭",
+    team: "롯데 자이언츠",
+    role: "외야수",
+    desc: "롯데의 대표 외야수로, 꾸준한 타격과 수비로 팀의 중심 선수입니다.",
+  },
+];
+
+const QUIZ_SECTIONS = [
+  {
+    id: "teams",
+    title: "구단 퀴즈",
+    description: "KBO 10개 구단 역사 — 20문제 (문제·선택지 순서 랜덤)",
+    questions: QUIZ_TEAMS,
+    hint: "구단 소개를 참고하면 도움이 됩니다!",
+  },
+  {
+    id: "rules",
+    title: "야구 규칙 퀴즈",
+    description: "기본 야구 규칙 — 10문제 (문제·선택지 순서 랜덤)",
+    questions: QUIZ_RULES,
+    hint: "위의 야구 규칙 설명을 다시 읽어 보세요!",
+    guide: RULES_GUIDE,
+    guideTitle: "야구 규칙 알아보기",
+  },
+  {
+    id: "players",
+    title: "선수 퀴즈",
+    description: "KBO 유명 선수 — 20문제 (문제·선택지 순서 랜덤)",
+    questions: QUIZ_PLAYERS,
+    hint: "위의 선수 소개를 다시 확인해 보세요!",
+    guide: PLAYERS_GUIDE,
+    guideTitle: "KBO 유명 선수 알아보기",
+  },
+];
